@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartHire - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo"><i class="fas fa-briefcase"></i> SmartHire</div>
+      <button id="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+      <ul class="nav-links" id="mobile-nav">
+        <li><a href="Home.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="About.html"><i class="fas fa-info-circle"></i> About</a></li>
+        <li><a href="Contacts.html"><i class="fas fa-address-book"></i> Contact</a></li>
+        <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+        <li><a href="register.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero + Categories Section -->
+  <section class="hero-categories-bg">
+    <div class="hero">
+      <h1><i class="fas fa-rocket"></i> Find Your Dream Job Today</h1>
+      <p id="swapping-text"><i class="fas fa-link"></i> Connecting talents with opportunities!</p>
+      <div class="search-box">
+        <input type="text" name="title" placeholder="Job title or keyword...">
+        <input type="text" name="location" placeholder="Location">
+        <button class="btn primary"><i class="fas fa-search"></i> Search</button>
+      </div>
+    </div>
+
+    <div class="categories">
+      <h2><i class="fas fa-th-large"></i> Popular Job Categories</h2>
+      <div class="category-grid">
+        <div class="card"><i class="fas fa-laptop-code"></i><p>IT & Software</p></div>
+        <div class="card"><i class="fas fa-briefcase"></i><p>Business</p></div>
+        <div class="card"><i class="fas fa-stethoscope"></i><p>Healthcare</p></div>
+        <div class="card"><i class="fas fa-graduation-cap"></i><p>Education</p></div>
+        <div class="card"><i class="fas fa-chart-line"></i><p>Marketing</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Jobs -->
+  <section class="featured">
+    <h2><i class="fas fa-star"></i> Featured Jobs</h2>
+    <div class="job-list" id="job-list">
+      <!-- Jobs will load here dynamically -->
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works">
+    <h2><i class="fas fa-cogs"></i> How It Works</h2>
+    <div class="steps">
+      <div class="step"><i class="fas fa-user-plus"></i><h3>Create Account</h3></div>
+      <div class="step"><i class="fas fa-search"></i><h3>Search Jobs</h3></div>
+      <div class="step"><i class="fas fa-paper-plane"></i><h3>Apply</h3></div>
+      <div class="step"><i class="fas fa-handshake"></i><h3>Get Hired</h3></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 SmartHire. All Rights Reserved.</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const nav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Hero Text Swapping
+    const messages = [
+      "<i class='fas fa-link'></i> Connecting talents with opportunities!",
+      "<i class='fas fa-search'></i> Hire Smart, Not Harder",
+      "<i class='fas fa-user-check'></i> Your Career, Our Mission",
+      "<i class='fas fa-rocket'></i> Dream Job? We'll Help You Find It",
+      "<i class='fas fa-shield-alt'></i> Secure and Simple"
+    ];
+    let index = 0;
+    const swapElement = document.getElementById("swapping-text");
+    function rotateText() {
+      swapElement.style.opacity = 0;
+      setTimeout(() => {
+        index = (index + 1) % messages.length;
+        swapElement.innerHTML = messages[index];
+        swapElement.style.opacity = 1;
+      }, 500);
+    }
+
+    // Hero Background Rotation
+    const heroElement = document.querySelector('.hero-categories-bg .hero');
+    const backgrounds = [
+      "url('https://images.unsplash.com/photo-1521791136064-7986c2920216')",
+      "url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d')",
+      "url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4')",
+      "url('https://images.unsplash.com/photo-1498050108023-c5249f4df085')",
+      "url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b')"
+    ];
+    let bgIndex = 0;
+    function rotateBackground() {
+      bgIndex = (bgIndex + 1) % backgrounds.length;
+      heroElement.style.backgroundImage = backgrounds[bgIndex];
+    }
+
+    // Rotate text and background every 3 seconds
+    setInterval(() => {
+      rotateText();
+      rotateBackground();
+    }, 3000);
+
+    // Fetch Featured Jobs (public)
+    const jobList = document.getElementById('job-list');
+    async function fetchJobs() {
+      try {
+        const response = await fetch('http://localhost:3000/api/jobs/public');
+        const jobs = await response.json();
+        jobList.innerHTML = '';
+        jobs.forEach(job => {
+          const jobCard = document.createElement('div');
+          jobCard.classList.add('job-card');
+          jobCard.innerHTML = `
+            <div class="job-header">
+              <h3><i class="fas fa-briefcase"></i> ${job.title}</h3>
+              <span class="badge">Demo</span>
+            </div>
+            <p><i class="fas fa-building"></i> ${job.company_name || job.company}</p>
+            <p><i class="fas fa-map-marker-alt"></i> ${job.location}</p>
+            <p><i class="fas fa-clock"></i> ${job.employment_type || job.type}</p>
+            <a href="#" class="btn primary"><i class="fas fa-arrow-right"></i> View Details</a>
+          `;
+          jobList.appendChild(jobCard);
+        });
+      } catch (error) {
+        console.error('Error fetching jobs:', error);
+        jobList.innerHTML = '<p>Unable to load jobs at the moment.</p>';
+      }
+    }
+    fetchJobs();
+  </script>
+</body>
+</html>
